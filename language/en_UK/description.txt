@@ -1,0 +1,1 @@
+This plugin adds a download button to the PhotoSwipe interface in Piwigo, allowing users to download the original file without opening the preview.

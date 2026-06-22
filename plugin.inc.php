@@ -5,10 +5,10 @@ function psdownload_add_assets() {
 
   echo "\n<!-- PhotoSwipe Download Button plugin -->\n";
   echo '<script type="text/javascript">';
-  echo 'var psdownloadLang = {';
-  echo 'downloadButtonTitle: "' . l10n('Download button tooltip') . '",';
-  echo 'downloadAlert: "' . l10n('No image selected') . '"';
-  echo '};';
+  echo 'var psdownloadLang = ' . json_encode(array(
+    'downloadButtonTitle' => l10n('Download button tooltip'),
+    'downloadAlert'       => l10n('No image selected'),
+  ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';';
   echo '</script>';
   echo '<script type="text/javascript" src="'.$plugin_path.'/photoswipe_download.js"></script>'."\n";
   echo '<link rel="stylesheet" type="text/css" href="'.$plugin_path.'/photoswipe_download.css" />'."\n";
