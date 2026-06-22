@@ -1,3 +1,6 @@
+// Targets PhotoSwipe v4 static markup (.pswp__top-bar / .pswp__caption). If those nodes are
+// absent (e.g. a theme using PhotoSwipe v5's dynamic DOM), injectDownloadButton() returns early
+// and the plugin silently does nothing. Tested with the bootstrap_darkroom theme on Piwigo 16.
 document.addEventListener('DOMContentLoaded', function() {
 
   function injectDownloadButton() {
@@ -11,7 +14,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var downloadBtn = document.createElement('button');
     downloadBtn.className = 'my-download-button pswp__button';
     downloadBtn.title = psdownloadLang.downloadButtonTitle;
-    downloadBtn.innerHTML = '<i class="fas fa-download"></i>';
+    downloadBtn.setAttribute('aria-label', psdownloadLang.downloadButtonTitle);
+    downloadBtn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i>';
     downloadBtn.addEventListener('click', function(e) {
       e.preventDefault();
       var url = downloadBtn.getAttribute('data-download-url');
@@ -68,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function() {
       updateDownloadUrl();
     });
     observer.observe(captionCenter, { childList: true, subtree: true });
+    updateDownloadUrl(); // capture the current slide's URL without waiting for a mutation
   }
 
   injectDownloadButton();

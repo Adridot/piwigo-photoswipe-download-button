@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16181d"/>
+      <stop offset="1" stop-color="#070809"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#ff7700"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="url(#bg)"/>
+
+  <!-- faint gallery tiles, evoking a photo wall -->
+  <g opacity="0.10">
+    <rect x="735" y="60" width="120" height="86" rx="6" fill="#7da7c7"/>
+    <rect x="865" y="60" width="86"  height="86" rx="6" fill="#c78f7d"/>
+    <rect x="961" y="60" width="120" height="86" rx="6" fill="#8fb08a"/>
+    <rect x="1091" y="60" width="78" height="86" rx="6" fill="#b0879f"/>
+    <rect x="735" y="156" width="86"  height="120" rx="6" fill="#c7b07d"/>
+    <rect x="831" y="156" width="120" height="120" rx="6" fill="#7d9ac7"/>
+    <rect x="961" y="156" width="86"  height="120" rx="6" fill="#a98fc7"/>
+    <rect x="1057" y="156" width="112" height="120" rx="6" fill="#7dc7b0"/>
+  </g>
+
+  <!-- mock lightbox top-bar -->
+  <rect x="700" y="26" width="476" height="52" rx="10" fill="#000000" opacity="0.45"/>
+  <text x="724" y="58" fill="#cfd3da" font-size="17" font-weight="600" letter-spacing="0.5">12 / 48</text>
+
+  <!-- toolbar icons (zoom, fullscreen) muted -->
+  <g stroke="#aeb4bd" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <!-- zoom -->
+    <circle cx="946" cy="52" r="9"/><line x1="953" y1="59" x2="960" y2="66"/>
+    <!-- fullscreen -->
+    <path d="M1000 45 h-8 v8 M1018 45 h8 v8 M1000 61 h-8 v-8 M1018 61 h8 v-8"/>
+  </g>
+
+  <!-- DOWNLOAD button, highlighted -->
+  <circle cx="1075" cy="52" r="22" fill="url(#accent)" filter="url(#glow)"/>
+  <g stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1075" y1="42" x2="1075" y2="58"/>
+    <polyline points="1068,52 1075,59 1082,52"/>
+    <path d="M1064 62 h22"/>
+  </g>
+
+  <!-- close -->
+  <g stroke="#aeb4bd" stroke-width="2.4" stroke-linecap="round" opacity="0.8">
+    <line x1="1132" y1="45" x2="1146" y2="59"/><line x1="1146" y1="45" x2="1132" y2="59"/>
+  </g>
+
+  <!-- little pointer connecting button to title -->
+  <path d="M1058 78 q-40 40 -150 44" stroke="url(#accent)" stroke-width="2" fill="none" stroke-dasharray="2 6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- wordmark -->
+  <g>
+    <circle cx="92" cy="120" r="34" fill="url(#accent)"/>
+    <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="92" y1="104" x2="92" y2="128"/>
+      <polyline points="80,118 92,130 104,118"/>
+      <path d="M76 136 h32"/>
+    </g>
+  </g>
+
+  <text x="150" y="112" fill="#ffffff" font-size="44" font-weight="800" letter-spacing="-0.5">PhotoSwipe Download Button</text>
+  <text x="152" y="158" fill="#ff9a3c" font-size="21" font-weight="600">One click. Original file. Right inside the lightbox.</text>
+
+  <!-- meta chips -->
+  <g font-size="15" font-weight="600">
+    <rect x="152" y="196" width="150" height="34" rx="17" fill="#1f2937"/>
+    <text x="227" y="218" fill="#cbd5e1" text-anchor="middle">Piwigo 15 &amp; 16</text>
+    <rect x="312" y="196" width="132" height="34" rx="17" fill="#1f2937"/>
+    <text x="378" y="218" fill="#cbd5e1" text-anchor="middle">~1.5k installs</text>
+    <rect x="454" y="196" width="150" height="34" rx="17" fill="#1f2937"/>
+    <text x="529" y="218" fill="#cbd5e1" text-anchor="middle">No-config plugin</text>
+  </g>
+
+  <text x="152" y="288" fill="#6b7280" font-size="15">github.com/Adridot/piwigo-photoswipe-download-button</text>
+</svg>
